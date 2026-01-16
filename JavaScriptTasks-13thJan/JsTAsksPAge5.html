@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Tasks PAge 5</title>
+</head>
+<body>
+<u>41. Build a Simple E-Learning Course Listing App</u><br><br>
+
+<ul id="coursesList"></ul>
+
+<script>
+const courses = [
+  {title:"HTML Basics", duration:"2h"},
+  {title:"CSS Fundamentals", duration:"3h"},
+  {title:"JavaScript Advanced", duration:"5h"}
+];
+
+courses.forEach(c => {
+  const li = document.createElement("li");
+  li.textContent = c.title + " - " + c.duration;
+  coursesList.appendChild(li);
+});
+</script><br><br><hr>
+
+
+<u>42. Create a Task Progress Monitoring App</u><br><br>
+
+<ul id="tasks"></ul>
+
+<script>
+const taskData = [
+  {task:"Design UI", status:"Done"},
+  {task:"Backend API", status:"In Progress"},
+  {task:"Testing", status:"Pending"}
+];
+
+taskData.forEach(t => {
+  const li = document.createElement("li");
+  li.textContent = t.task + " - " + t.status;
+  tasks.appendChild(li);
+});
+</script><br><br><hr>
+
+
+<u>43. Build a Form Validation Rules Manager App</u><br><br>
+
+<input id="username" placeholder="Enter username"><br><br>
+<button onclick="validate()">Submit</button><br><br>
+<p id="msg"></p>
+
+<script>
+function validate(){
+  const val = document.getElementById("username").value;
+  if(val.length < 4){
+    msg.textContent = "Username must be at least 4 characters";
+  } else {
+    msg.textContent = "Username valid!";
+  }
+}
+</script><br><br><hr>
+
+
+<u>44. Create a User Account Deactivation App</u><br><br>
+
+<button onclick="deactivate()">Deactivate Account</button><br><br>
+<p id="status"></p>
+
+<script>
+function deactivate() {
+  const statusEl = document.getElementById("status"); // reference the <p>
+  
+  if (confirm("Are you sure you want to deactivate?")) {
+    statusEl.textContent = "Account Deactivated";
+  } else {
+    statusEl.textContent = "Action Cancelled";
+  }
+}
+</script><br><br><hr>
+
+
+<u>45. Build a Mini Project Tracker App</u><br><br>
+
+<ul id="projectList"></ul>
+
+<script>
+const projectData = [
+  { name: "Website", progress: "50%" },
+  { name: "App", progress: "20%" },
+  { name: "Blog", progress: "80%" }
+];
+
+projectData.forEach(p => {
+  const li = document.createElement("li");
+  li.textContent = p.name + " - " + p.progress;
+  document.getElementById("projectList").appendChild(li);
+});
+</script><br><br><hr>
+
+
+<u>46. Create a System Settings Dashboard App</u><br><br>
+
+<ul id="settingsList"></ul>
+
+<script>
+const settings = [
+  {option:"Dark Mode", status:"Enabled"},
+  {option:"Notifications", status:"Disabled"},
+  {option:"Auto Updates", status:"Enabled"}
+];
+
+settings.forEach(s => {
+  const li = document.createElement("li");
+  li.textContent = s.option + " - " + s.status;
+  document.getElementById("settingsList").appendChild(li);
+});
+</script><br><br><hr>
+
+
+<u>47. Build a User Report Generation App (screen output only)</u><br><br>
+
+<button onclick="generateReport()">Generate Report</button>
+<p id="report"></p>
+
+<script>
+function generateReport(){
+  const users = 120;
+  const active = 95;
+  report.textContent = `Total Users: ${users}, Active Users: ${active}`;
+}
+</script><br><br><hr>
+
+
+<u>48. Create a Basic Booking Form App</u><br><br>
+
+<input id="name" placeholder="Your Name">
+<input id="date" type="date">
+<button onclick="book()">Book</button>
+<p id="bookingMsg"></p>
+
+<script>
+function book(){
+  // explicitly get the input elements
+  const n = document.getElementById("name").value;
+  const d = document.getElementById("date").value;
+
+  if(n && d){
+    bookingMsg.textContent = `Booking Confirmed for ${n} on ${d}`;
+  } else {
+    bookingMsg.textContent = "Please fill all fields";
+  }
+}
+</script><br><br><hr>
+
+
+<u>49. Build a Form-Based Calculator App</u><br><br>
+
+<input id="num1" type="number" placeholder="Number 1"><br><br>
+<input id="num2" type="number" placeholder="Number 2"><br><br>
+<button onclick="calculate()">Add</button>
+<p id="result"></p>
+
+<script>
+function calculate(){
+  const sum = Number(num1.value) + Number(num2.value);
+  result.textContent = "Result: " + sum;
+}
+</script><br><br><hr>
+
+
+<u>50. Create a Complete Mini Admin Dashboard App (form + table + summary)</u><br><br>
+
+<input id="user" placeholder="Username"><br><br>
+<input id="role" placeholder="Role"><br><br>
+<button onclick="addUser()">Add User</button><br><br>
+
+<table border="1" id="userTable">
+  <tr><th>Username</th><th>Role</th></tr>
+</table><br><br>
+
+<p id="summary"></p>
+
+<script>
+function addUser(){
+  const u = user.value;
+  const r = role.value;
+  if(u && r){
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${u}</td><td>${r}</td>`;
+    userTable.appendChild(tr);
+    updateSummary();
+  }
+}
+
+function updateSummary(){
+  const rows = userTable.getElementsByTagName("tr").length - 1;
+  summary.textContent = `Total Users: ${rows}`;
+}
+</script><br><br><hr>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Tasks Page1</title>
+</head>
+<body>
+ <u>1. Build a Student Registration Mini-App with form validation and list display.</u><br><br>
+<h3>Student Registration App</h3>
+<input id="sname" placeholder="Student Name"><br><br>
+<button onclick="addStudent()">Register</button><br><br>
+
+<ul id="studentList"></ul>
+
+<script>
+function addStudent() {
+  var name = document.getElementById("sname").value;
+  if (name === "") {
+    alert("Name required");
+    return;
+  }
+  var li = document.createElement("li");
+  li.textContent = name;
+  document.getElementById("studentList").appendChild(li);
+  document.getElementById("sname").value = "";
+}
+</script><br><br><hr>
+
+
+<u>2. Create a Login & Logout Mini-App with session persistence using localStorage.</u><br><br>
+<h3>Login Logout App</h3>
+<input id="user" placeholder="Username"><br><br>
+<button onclick="login()">Login</button><br><br>
+<button onclick="logout()">Logout</button><br><br>
+
+<p id="status"></p>
+
+<script>
+function login() {
+  localStorage.setItem("user", user.value);
+  showStatus();
+}
+function logout() {
+  localStorage.removeItem("user");
+  showStatus();
+}
+function showStatus() {
+  status.textContent =
+    localStorage.getItem("user") ? "Logged In" : "Logged Out";
+}
+showStatus();
+</script><br><br><hr>
+
+
+<u>3. Build a To-Do Manager App with add, edit, delete, and complete status.</u><br><br>
+<h3>ToDo App</h3>
+<input id="todoInput"><br><br>
+<button onclick="addTodo()">Add</button><br><br>
+
+<ul id="todoList"></ul>
+
+<script>
+function addTodo() {
+  var li = document.createElement("li");
+  li.innerHTML =
+    todoInput.value +
+    " <button onclick='this.parentNode.remove()'>Delete</button>";
+  li.onclick = function () {
+    li.style.textDecoration = "line-through";
+  };
+  todoList.appendChild(li);
+  todoInput.value = "";
+}
+</script><br><br><hr>
+
+
+<u>4. Create a Notes App with save, edit, and delete functionality.</u><br><br>
+<h3>Notes app</h3>
+<textarea id="note"></textarea>
+<button onclick="saveNote()">Save</button>
+
+<ul id="notes"></ul>
+
+<script>
+function saveNote() {
+  var li = document.createElement("li");
+  li.textContent = note.value;
+  li.onclick = function () {
+    note.value = li.textContent;
+    li.remove();
+  };
+  notes.appendChild(li);
+  note.value = "";
+}
+</script><br><br><hr>
+
+
+<u>5. Build a User Profile Manager with edit and preview feature.</u><br><br>
+<h3>Profile Manager</h3>
+<input id="pname" placeholder="Name" oninput="preview()">
+<p>Preview: <span id="preview"></span></p>
+
+<script>
+function preview() {
+  document.getElementById("preview").textContent =
+    document.getElementById("pname").value;
+}
+</script><br><br><hr>
+
+
+<u>6. Create a Contact Management App to add and remove contacts.</u><br><br>
+<h3>Contact Management App</h3>
+<input id="contact"><br><br>
+<button onclick="addContact()">Add</button>
+
+<ul id="contactList"></ul>
+
+<script>
+function addContact() {
+  var li = document.createElement("li");
+  li.innerHTML =
+    contact.value +
+    " <button onclick='this.parentNode.remove()'>Remove</button>";
+  contactList.appendChild(li);
+  contact.value = "";
+}
+</script><br><br><hr>
+
+
+<u>7. Build a Feedback Collection App with rating and comments.</u><br><br>
+
+<input type="number" id="rating" placeholder="Rating (1-5)"><br><br>
+<textarea id="comment"></textarea><br><br>
+<button onclick="submitFeedback()">Submit</button>
+
+<ul id="feedbackList"></ul>
+
+<script>
+function submitFeedback() {
+  var li = document.createElement("li");
+  li.textContent =
+    "Rating: " + rating.value + " Comment: " + comment.value;
+  feedbackList.appendChild(li);
+}
+</script><br><br><hr>
+
+
+<u>8. Create a Simple Expense Tracker with income and expense summary.</u><br><br>
+<h3>Expense Tracker</h3>
+<input type="number" id="amount"><br><br>
+<button onclick="addExpense()">Add</button>
+
+<p>Total: <span id="total">0</span></p>
+
+<script>
+var sum = 0;
+function addExpense() {
+  sum += Number(amount.value);
+  total.textContent = sum;
+  amount.value = "";
+}
+</script><br><br><hr>
+
+
+<u>9. Build a Daily Task Planner with date-wise tasks.</u><br><br>
+<h3>Daily Task Planner</h3>
+<input type="date" id="date"><br><br>
+<input id="task"><br><br>
+<button onclick="addTask()">Add</button><br><br>
+
+<ul id="taskList"></ul>
+
+<script>
+function addTask() {
+  var li = document.createElement("li");
+  li.textContent = date.value + " : " + task.value;
+  taskList.appendChild(li);
+}
+</script><br><br><hr>
+
+
+<u>10. Create a Password Strength Checker App with live feedback.</u><br><br>
+<h3>Password Strength Checker App</h3>
+<input type="password" id="pwd" oninput="checkStrength()"><br><br>
+<p id="strength"></p>
+
+<script>
+function checkStrength() {
+  var p = pwd.value;
+  if (p.length < 4) strength.textContent = "Weak";
+  else if (p.length < 8) strength.textContent = "Medium";
+  else strength.textContent = "Strong";
+}
+</script>
+</body>
+</html>

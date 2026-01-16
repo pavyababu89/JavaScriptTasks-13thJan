@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Js Tasks Page2</title>
+</head>
+<body>
+<u>11. Build a Form Validation App showing real-time error handling.</u><br><br>
+<h2>Form Validation App</h2>
+<input type="text" id="fname" placeholder="Name" oninput="validate()"><br><br>
+<span id="error" style="color:red;"></span>
+
+<script>
+function validate() {
+  var name = document.getElementById("fname").value;
+  error.textContent = name === "" ? "Name is required" : "";
+}
+</script><br><br><hr>
+
+
+<u>12. Create a Search & Filter App for a product list.</u><br><br>
+<h3>Search App</h3>
+<input type="text" id="search" oninput="filterProducts()"><br><br>
+
+<ul id="products">
+  <li>Apple</li>
+  <li>Banana</li>
+  <li>Orange</li>
+</ul>
+
+<script>
+function filterProducts() {
+  var text = search.value.toLowerCase();
+  var items = products.children;
+
+  for (var i = 0; i < items.length; i++) {
+    items[i].style.display =
+      items[i].textContent.toLowerCase().includes(text) ? "" : "none";
+  }
+}
+</script><br><br><hr>
+
+
+<u>13. Build a Dashboard App with sidebar navigation and content switching.</u><br><br>
+<h3>Dashboard App</h3>
+<button onclick="show('home')">Home</button><br><br>
+<button onclick="show('users')">Users</button><br><br>
+
+<div id="home">Home Content</div>
+<div id="users" style="display:none;">Users Content</div>
+
+<script>
+function show(id) {
+  home.style.display = "none";
+  users.style.display = "none";
+  document.getElementById(id).style.display = "block";
+}
+</script><br><br><hr>
+
+
+<u>14. Create a Multi-Step Registration App with progress tracking.</u><br><br>
+<h3>Multi Step Reg App</h3>
+<div id="step1">
+  <input placeholder="Name">
+  <button onclick="next()">Next</button>
+</div>
+
+<div id="step2" style="display:none;">Completed</div>
+<p id="progress">Step 1 of 2</p>
+
+<script>
+function next() {
+  step1.style.display = "none";
+  step2.style.display = "block";
+  progress.textContent = "Step 2 of 2";
+}
+</script><br><br><hr>
+
+
+<u>15. Build a Theme Switcher App and save preference.</u><br><br>
+<h3>Theme Switcher App</h3>
+<button onclick="switchTheme()">Switch Theme</button>
+
+<script>
+function switchTheme() {
+  var theme = document.body.style.background === "black" ? "white" : "black";
+  document.body.style.background = theme;
+  document.body.style.color = theme === "black" ? "white" : "black";
+  localStorage.setItem("theme", theme);
+}
+document.body.style.background = localStorage.getItem("theme") || "white";
+</script><br><br><hr>
+
+
+<u>16. Create a Login Attempts Tracker App.</u><br><br>
+<h3>Login Atteempt Tracker</h3>
+<button onclick="login()">Login Attempt</button><br><br>
+<p id="attempts">Attempts: 0</p>
+
+<script>
+var count = 0;
+function login() {
+  count++;
+  attempts.textContent = "Attempts: " + count;
+}
+</script><br><br><hr>
+
+
+<u>17. Build a User Feedback Dashboard with statistics.</u><br><br>
+<h3>User Feedback</h3>
+<input type="number" id="rating"><br><br>
+<button onclick="addRating()">Add</button><br><br>
+<p id="avg"></p>
+
+<script>
+var total = 0, n = 0;
+function addRating() {
+  total += Number(rating.value);
+  n++;
+  avg.textContent = "Average Rating: " + (total / n).toFixed(2);
+}
+</script><nbr><br><hr>
+
+
+<u>18. Create a Basic Admin Panel App with add/edit/delete records.</u><br><br>
+<h3>Admin Panel App</h3>
+<input id="adminInput"><br><br>
+<button onclick="add()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+function add() {
+  var li = document.createElement("li");
+  li.innerHTML =
+    adminInput.value +
+    " <button onclick='this.parentNode.remove()'>Delete</button>";
+  list.appendChild(li);
+  adminInput.value = "";
+}
+</script><br><br><hr>
+
+
+<u>19. Build a Form Submission History App.</u><br><br>
+<h3>Form Submission History App</h3>
+<form onsubmit="addHistory(); return false;">
+  <input id="data">
+  <button>Submit</button>
+</form><br><br>
+
+<ul id="historyList"></ul>
+
+<script>
+function addHistory() {
+  var li = document.createElement("li");
+  li.textContent = data.value;
+  historyList.appendChild(li);
+  data.value = "";
+}
+</script><br><br><hr>
+
+
+<u>20. Create a Notification Center App.</u><br><br>
+
+<button onclick="showNotification('Success')">Success</button><br><br>
+<button onclick="showNotification('Error')">Error</button>
+
+<div id="notifyBox"></div>
+
+<script>
+function showNotification(msg) {
+  var box = document.getElementById("notifyBox");
+
+  box.textContent = msg;
+  box.style.color = (msg === "Success") ? "green" : "red";
+}
+</script>
+
+</body>
+</html>

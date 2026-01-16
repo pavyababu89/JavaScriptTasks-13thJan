@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Tasks Page 4</title>
+</head>
+<body>
+<u>31. Build a Mini CRM App (customer list & details)</u><br><br>
+
+<ul id="crmList"></ul>
+
+<script>
+const customers = [
+  { name: "Rahul", email: "rahul@gmail.com" },
+  { name: "Anita", email: "anita@gmail.com" }
+];
+
+customers.forEach(c => {
+  const li = document.createElement("li");
+  li.innerHTML = c.name + " - " + c.email;
+  crmList.appendChild(li);
+});
+</script><br><br><hr>
+
+
+<u>32. Create a Support Ticket System UI App</u><br><br>
+
+<input id="ticketInput" placeholder="Enter issue"><br><br>
+<button onclick="addTicket()">Add Ticket</button><br><br>
+<ul id="ticketList"></ul>
+
+<script>
+function addTicket() {
+  let li = document.createElement("li");
+  li.textContent = ticketInput.value + " (Open)";
+  ticketList.appendChild(li);
+  ticketInput.value = "";
+}
+</script><br><br><hr>
+
+
+<u>33. Build a Employee Attendance App (UI logic only)</u><br><br>
+
+<button onclick="mark('Present')">Present</button>
+<button onclick="mark('Absent')">Absent</button>
+<p id="status"></p>
+
+<script>
+function mark(val) {
+  document.getElementById("status").textContent =
+    "Status: " + val;
+}
+</script><br><br><hr>
+
+
+<u>34. Create a Dashboard Analytics App (static data)</u><br><br>
+
+<p>Users: 120</p>
+<p>Sales: ₹45,000</p>
+<p>Orders: 86</p>
+
+<script>
+</script><br><br><hr>
+
+
+<u>35. Build a Form Wizard App with conditional steps</u><br><br>
+
+<div id="step1">
+  <input id="name" placeholder="Enter Name"><br><br>
+  <button onclick="nextStep()">Next</button>
+</div>
+
+<div id="step2" style="display:none">
+  <input id="email" placeholder="Enter Email"><br><br>
+  <button onclick="submitForm()">Submit</button>
+</div>
+
+<p id="output"></p>
+
+<script>
+function nextStep() {
+  document.getElementById("step1").style.display = "none";
+  document.getElementById("step2").style.display = "block";
+}
+
+function submitForm() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  document.getElementById("output").textContent =
+    "Name: " + name + ", Email: " + email;
+}
+</script><br><br><hr>
+
+
+<u>36. Create a User Role Management App (admin / user)</u><br><br>
+
+<select onchange="checkRole(this.value)">
+  <option>User</option>
+  <option>Admin</option>
+</select><br><br>
+<p id="msg"></p>
+
+<script>
+function checkRole(role) {
+  msg.textContent = role === "Admin"
+    ? "Admin Access Granted"
+    : "User Access Only";
+}
+</script><br><br><hr>
+
+
+<u>37. Build a Simple Polling App with result visualization</u><br><br>
+
+<button onclick="vote()">Vote 👍</button>
+<p>Votes: <span id="count">0</span></p>
+
+<script>
+let votes = 0;
+function vote() {
+  votes++;
+  count.textContent = votes;
+}
+</script><br><br><hr>
+
+
+<u>38. Create a Profile Image Upload & Preview App</u><br><br>
+
+<input type="file" onchange="preview(event)">
+<br>
+<img id="img" width="120">
+
+<script>
+function preview(e) {
+  img.src = URL.createObjectURL(e.target.files[0]);
+}
+</script><br><br><hr>
+
+
+<u>39. Build a Notification Preference App</u><br><br>
+
+<label><input type="checkbox" onchange="update()"> Email</label><br><br>
+<label><input type="checkbox" onchange="update()"> SMS</label><br><br>
+<p id="pref"></p>
+
+<script>
+function update() {
+  pref.textContent = "Preferences Updated";
+}
+</script><br><br><hr>
+
+
+<u>40. Create a User Login History Viewer App</u><br><br>
+
+<button onclick="addLogin()">Login</button><br><br>
+<ul id="loginHistory"></ul>
+
+<script>
+function addLogin() {
+  // get the ul element
+  const ul = document.getElementById("loginHistory");
+  
+  // create a new li element
+  const li = document.createElement("li");
+  
+  // set li content to current date and time
+  li.textContent = new Date().toLocaleString();
+  
+  // append li to ul
+  ul.appendChild(li);
+}
+</script><br><br><hr>
+</body>
+</html>

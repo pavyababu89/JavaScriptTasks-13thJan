@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Js Tasks Page3</title>
+</head>
+<body>
+<u>21. Build a Responsive Navigation Menu App.</u><br><br>
+<h3>Navigation App</h3>
+<button onclick="toggleMenu()">☰ Menu</button><br><br>
+
+<ul id="nav" style="display:none;">
+  <li>Home</li>
+  <li>About</li>
+  <li>Contact</li>
+</ul>
+
+<script>
+function toggleMenu() {
+  nav.style.display = nav.style.display === "none" ? "block" : "none";
+}
+</script><br><br><hr>
+
+
+<u>22. Create a User Activity Tracker App.</u><br><br>
+<h3>User ACtivity Tracker</h3>
+<button onclick="track()">Click Me</button><br><br>
+<p id="activity">Activities: 0</p>
+
+<script>
+var count = 0;
+function track() {
+  count++;
+  activity.textContent = "Activities: " + count;
+}
+</script><br><br><hr>
+
+
+<u>23. Build a Profile Completion Status App.</u><br><br>
+<h3>Profile Completion App</h3>
+<input id="userName" placeholder="Name" oninput="checkStatus()"><br><br>
+<input id="userEmail" placeholder="Email" oninput="checkStatus()"><br><br>
+
+<p id="statusText">Profile Completed: 0%</p>
+
+<script>
+function checkStatus() {
+  var filled = 0;
+
+  var nameInput = document.getElementById("userName");
+  var emailInput = document.getElementById("userEmail");
+  var status = document.getElementById("statusText");
+
+  if (nameInput.value !== "") filled++;
+  if (emailInput.value !== "") filled++;
+
+  status.textContent = "Profile Completed: " + (filled * 50) + "%";
+}
+</script>
+<br><br><hr>
+
+
+<u>24. Create a Survey Form App with result display.</u><br><br>
+<h3>Survey Form </h3>
+<select id="answer">
+  <option>Yes</option>
+  <option>No</option>
+</select><br><br>
+<button onclick="submitSurvey()">Submit</button><br><br>
+
+<p id="result"></p>
+
+<script>
+function submitSurvey() {
+  result.textContent = "Your answer: " + answer.value;
+}
+</script><br><br><hr>
+
+
+<u>25. Build a Simple Chat UI App (UI only, no backend).</u><br><br>
+<h3>Chat UI app</h3>
+<input id="msg"><br><br>
+<button onclick="send()">Send</button>
+
+<div id="chat"></div>
+
+<script>
+function send() {
+  var p = document.createElement("p");
+  p.textContent = msg.value;
+  chat.appendChild(p);
+  msg.value = "";
+}
+</script><br><br><hr>
+
+
+<u>26. Create a User Settings App with auto-save.</u><br><br>
+<h3>User Settings App</h3>
+<input id="setting" oninput="saveSetting()">
+
+<script>
+function saveSetting() {
+  localStorage.setItem("setting", setting.value);
+}
+setting.value = localStorage.getItem("setting") || "";
+</script><br><br><hr>
+
+
+<u>27. Build a Product Management App with search.</u><br><br>
+
+<input id="search" oninput="filter()"><br><br>
+<h3>Prdt Magnt App</h3>
+<ul id="products">
+  <li>Phone</li>
+  <li>Laptop</li>
+  <li>Tablet</li>
+</ul>
+
+<script>
+function filter() {
+  var text = search.value.toLowerCase();
+  Array.from(products.children).forEach(item => {
+    item.style.display =
+      item.textContent.toLowerCase().includes(text) ? "" : "none";
+  });
+}
+</script><br><br><hr>
+
+
+<u>28. Create a Registration Approval App (pending / approved status).</u><br><br>
+<h3>Reg Approval App</h3>
+<button onclick="approveUser()">Approve</button><br><br>
+
+<p id="statusText1">Status: Pending</p>
+
+<script>
+function approveUser() {
+  var status = document.getElementById("statusText1");
+  status.textContent = "Status: Approved";
+}
+</script><br><br><hr>
+
+
+<u>29. Build a Form Draft Save App.</u><br><br>
+<h3>Form Draft Save</h3>
+<textarea id="draft" oninput="saveDraft()"></textarea>
+
+<script>
+function saveDraft() {
+  localStorage.setItem("draft", draft.value);
+}
+draft.value = localStorage.getItem("draft") || "";
+</script><br><br><hr>
+
+
+<u>30. Create a Session Timeout Warning App.</u><br><br>
+<h3>Session Timeout Warning</h3>
+<p id="timer"></p>
+
+<script>
+var time = 5;
+function countdown() {
+  timer.textContent = "Session expires in " + time + " seconds";
+  time--;
+  if (time < 0) timer.textContent = "Session Expired";
+}
+setInterval(countdown, 1000);
+</script>
+</body>
+</html>
